@@ -1,16 +1,37 @@
-import axios from "axios";
+import axiosInstance from "./AxiosConfig";
 
-const REST_API_BASE_URL="http://localhost:8080/api/employees"
+const EMPLOYEE_API_BASE_URL ="/employees"
 
-export const listEmployees=()=>
-{
-    return axios.get(REST_API_BASE_URL);
+//Get All employees 
+const getAllEmployees=()=>{
+    return axiosInstance.get(EMPLOYEE_API_BASE_URL);
 }
 
-export const createEmployee= (employee)=> axios.post(REST_API_BASE_URL,employee);
+// Get employee by id
+const getEmployee=(id)=>{
+    return axiosInstance.get(`${EMPLOYEE_API_BASE_URL}/${id}`)
+}
 
-export const getEmployee=(employeeId)=>axios.get(REST_API_BASE_URL+'/'+employeeId);
+// Create employee — EmployeeCreateRequest format
+const createEmployee=(employeeCreateRequest)=>{
+    return axiosInstance.post(EMPLOYEE_API_BASE_URL,employeeCreateRequest)
+}
+  
+// Update employee — EmployeeDto format
+const updateEmployee=(id, employeeDto)=>{
+    return axiosInstance.put(`${EMPLOYEE_API_BASE_URL}/${id}`,employeeDto)
+}
 
-export const updateEmployee=(employeeId,employee)=>axios.put(REST_API_BASE_URL+'/'+employeeId,employee);
+// Soft delete employee
+const deleteEmployee=(id)=>{
+    return axiosInstance.delete(`${EMPLOYEE_API_BASE_URL}/${id}`)
+}
 
-export const deleteEmployee=(employeeId)=>axios.delete(REST_API_BASE_URL+'/'+employeeId)
+
+export {
+    getAllEmployees,
+    getEmployee,
+    createEmployee,
+    updateEmployee,
+    deleteEmployee
+}

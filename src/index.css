@@ -1,0 +1,15 @@
+/* Login page password field — browser default eye hide */
+/* input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-contacts-auto-fill-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+} */
+
+
+.hide-password-reveal::-ms-reveal,
+.hide-password-reveal::-ms-clear {
+    display: none !important;
+}
