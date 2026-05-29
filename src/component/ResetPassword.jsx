@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getUserName, resetPassword, logout } from "../auth/AuthService";
+import { getUserName, resetPassword, logout, isLoggedIn, isPasswordReset } from "../auth/AuthService";
 
 
 
