@@ -1,16 +1,64 @@
-# React + Vite
+# EMS Frontend — Employee Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React.js based Employee Management System frontend.
 
-Currently, two official plugins are available:
+## GitHub Repository
+https://github.com/pandimuneeswaran1223/ems-frontend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React.js
+- Axios
+- React Router DOM
+- JWT Authentication
+- Docker + Nginx
 
-## React Compiler
+## Pull Image
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+docker pull pandimuneeswaran1206/ems-frontend:latest
+```
 
-## Expanding the ESLint configuration
+## Run Container
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+docker run -d \
+  -p 3000:80 \
+  --name ems-frontend \
+  pandimuneeswaran1206/ems-frontend:latest
+```
+
+## Custom API URL
+
+```bash
+docker build \
+  --build-arg VITE_API_BASE_URL=http://yourserver:8080/api \
+  --build-arg VITE_AUTH_BASE_URL=http://yourserver:8080/api/auth \
+  -t pandimuneeswaran1206/ems-frontend:latest .
+```
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| VITE_API_BASE_URL | Backend API URL | http://localhost:8080/api |
+| VITE_AUTH_BASE_URL | Auth API URL | http://localhost:8080/api/auth |
+
+## Requirements
+- Docker Desktop
+- EMS Backend running on port 8080
+
+## Access
+```
+http://localhost:3000
+```
+
+## Default Login
+```
+Username : admin
+Password : (set in backend ADMIN_PASSWORD)
+```
+
+> Note: Default configuration connects to 
+> backend at http://localhost:8080
+> For custom backend URL, rebuild the image
+> with --build-arg flags
